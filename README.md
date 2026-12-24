@@ -11,15 +11,18 @@ Test RMSE on MovieLens 32M (test set = last 20% of each user's ratings in time):
 | Mean rating | 1.0584 | -0.006 |
 | Biases only | 0.8719 | 0.317 |
 | Biases + trait vectors (k = 16) | 0.8093 | 0.412 |
+| Biases + trait vectors + genres (k = 16) | 0.8073 | 0.415 |
 
 ## Repository
 
 | Path | Content |
 |---|---|
 | `notebooks/Practical_1_2_3_4.ipynb` | Data analysis, biases, trait vectors, scaling to 32M, dummy user, polarizing movies |
+| `notebooks/Practical_5.ipynb` | Genre vectors: derivation, results, cold start, 2D map |
 | `notebooks/Checks_small.ipynb` | The package gives the same numbers as the notebook; choice of k on the validation set |
 | `movielens/data.py` | Load the ratings, index them by user and by movie, train / validation / test splits |
 | `movielens/als.py` | ALS updates, loss, RMSE, training loop |
+| `movielens/genres.py` | ALS with genre trait vectors |
 | `movielens/recommend.py` | Recommendations for a new ("dummy") user |
 | `movielens/plots.py` | Figures (saved as pdf and svg in `figures/`) |
 | `tests/` | Tests: the loss goes down, the gradient is zero after an update, the splits are correct |
